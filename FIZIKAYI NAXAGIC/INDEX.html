@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ — Ինտերակտիվ Ուսուցողական Հարթակ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js գրադարան իրական 3D անիմացիաների համար -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Նավիգացիոն վահանակ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="bolt-icon">⚡</span>
+                <span>ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Բացել մենյուն">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#what-is">Ի՞նչ է</a>
+                <a href="#how-it-works">Առաջացում</a>
+                <a href="#types">Տեսակներ</a>
+                <a href="#characteristics">Բնութագրեր</a>
+                <a href="#ohms-law">Օհմի օրենք</a>
+                <a href="#circuit">Շղթա</a>
+                <a href="#applications">Կիրառություն</a>
+                <a href="#safety">Անվտանգություն</a>
+                <a href="#quiz" class="nav-quiz-btn">Թեստ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Գլխավոր էջ (Hero Section) -->
+    <section id="hero" class="hero-section">
+        <canvas id="hero-3d-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <div class="badge">Ինտերակտիվ 3D Ուսուցում</div>
+            <h1 class="glitch-title" data-text="ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ">ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ</h1>
+            <p class="hero-subtitle">
+                Բացահայտիր լիցքավորված մասնիկների ուղղորդված շարժման գաղտնիքները, ուսումնասիրիր էլեկտրական շղթաները իրական ժամանակում և ստուգիր գիտելիքներդ։
+            </p>
+            <div class="hero-buttons">
+                <a href="#what-is" class="btn btn-primary">Սկսել Ուսումնասիրությունը ⚡</a>
+                <a href="#circuit" class="btn btn-secondary">Ինտերակտիվ Շղթա</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Իջիր ներքև</span>
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- 2. Ի՞նչ է էլեկտրական հոսանքը -->
+    <section id="what-is" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 01</span>
+                <h2>Ի՞նչ է էլեկտրական հոսանքը</h2>
+                <p>Հիմնական սահմանումը և էությունը պարզ ու հասկանալի լեզվով</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card main-definition reveal">
+                    <div class="card-glow"></div>
+                    <div class="icon-box blue-glow">⚡</div>
+                    <h3>Գիտական և պարզ սահմանում</h3>
+                    <p class="highlight-text">
+                        <strong>Էլեկտրական հոսանք</strong> կոչվում է էլեկտրական լիցքավորված մասնիկների (հիմնականում՝ ազատ էլեկտրոնների) կարգավորված, ուղղորդված շարժումը հաղորդչի ներսում։
+                    </p>
+                    <p>
+                        Պատկերացրու գետի հոսքը. ինչպես ջրի կաթիլներն են հոսում հունով մեկ ուղղությամբ, այնպես էլ հաղորդալարի ներսում միլիարդավոր էլեկտրոններ շարժվում են մեկ ընդհանուր ուղղությամբ՝ ստեղծելով էլեկտրական հոսանք։
+                    </p>
+                </div>
+
+                <div class="glass-card conditions-card reveal">
+                    <div class="card-glow purple"></div>
+                    <h3>Հոսանքի գոյության 2 պարտադիր պայման</h3>
+                    <div class="condition-item">
+                        <div class="step-num">01</div>
+                        <div>
+                            <h4>Ազատ լիցքակիրների առկայություն</h4>
+                            <p>Միջավայրում պետք է լինեն մասնիկներ, որոնք կարող են ազատ տեղաշարժվել (օրինակ՝ մետաղներում՝ ազատ էլեկտրոնները, լուծույթներում՝ իոնները)։</p>
+                        </div>
+                    </div>
+                    <div class="condition-item">
+                        <div class="step-num">02</div>
+                        <div>
+                            <h4>Էլեկտրական դաշտի առկայություն</h4>
+                            <p>Անհրաժեշտ է էներգիայի աղբյուր (մարտկոց կամ գեներատոր), որը կստեղծի էլեկտրական դաշտ և կստիպի լիցքերին շարժվել մեկ ուղղությամբ։</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Ինչպե՞ս է առաջանում էլեկտրական հոսանքը (3D Անիմացիա) -->
+    <section id="how-it-works" class="section dark-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 02 • 3D Մոդելավորում</span>
+                <h2>Ինչպե՞ս է առաջանում էլեկտրական հոսանքը</h2>
+                <p>Տես, թե ինչ է կատարվում մետաղական հաղորդչի ներսում՝ լարում միացնելիս և անջատելիս</p>
+            </div>
+
+            <div class="glass-card conductor-wrapper reveal">
+                <div class="conductor-controls">
+                    <div class="status-badge" id="conductorStatus">
+                        <span class="dot red"></span> Առանց լարման (Քաոսային շարժում)
+                    </div>
+                    <button id="toggleFieldBtn" class="btn btn-primary">
+                        Միացնել Էլեկտրական Դաշտը (Լարում) ⚡
+                    </button>
+                </div>
+
+                <!-- 3D Կոնտեյներ հաղորդչի և էլեկտրոնների համար -->
+                <div class="canvas-3d-box">
+                    <div class="pole minus-pole" id="minusPole">−</div>
+                    <canvas id="conductor-3d-canvas"></canvas>
+                    <div class="pole plus-pole" id="plusPole">+</div>
+                </div>
+
+                <div class="conductor-explanation" id="conductorExplanation">
+                    <p>
+                        <strong>Ներկա վիճակ՝ Անկանոն ջերմային շարժում.</strong> Երբ հաղորդչին միացված չէ հոսանքի աղբյուր, ազատ էլեկտրոնները շարժվում են քաոսային՝ տարբեր ուղղություններով։ Արդյունքում ընդհանուր հոսանքը հավասար է <strong>0</strong>-ի։ Սեղմիր կոճակը՝ լարում միացնելու համար։
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Էլեկտրական հոսանքի տեսակները -->
+    <section id="types" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 03</span>
+                <h2>Էլեկտրական հոսանքի տեսակները</h2>
+                <p>Հաստատուն (DC) և Փոփոխական (AC) հոսանքների համեմատություն</p>
+            </div>
+
+            <div class="grid-2">
+                <!-- Հաստատուն հոսանք -->
+                <div class="glass-card type-card reveal">
+                    <div class="type-header">
+                        <span class="type-badge dc">DC • Direct Current</span>
+                        <h3>Հաստատուն հոսանք</h3>
+                    </div>
+                    <p>
+                        Հոսանք, որի <strong>ուժը և ուղղությունը ժամանակի ընթացքում չեն փոխվում</strong>։ Էլեկտրոնները շարժվում են միշտ նույն ուղղությամբ՝ բացասական բևեռից դեպի դրական բևեռ։
+                    </p>
+                    <div class="wave-box">
+                        <canvas id="dcWaveCanvas" width="400" height="120"></canvas>
+                    </div>
+                    <ul class="feature-list">
+                        <li>🔋 <strong>Աղբյուրներ՝</strong> մարտկոցներ, կուտակիչներ (ակումուլյատորներ), արևային վահանակներ։</li>
+                        <li>📱 <strong>Կիրառում՝</strong> սմարթֆոններ, նոութբուքեր, հեռակառավարման վահանակներ, էլեկտրամոբիլների մարտկոցներ։</li>
+                    </ul>
+                </div>
+
+                <!-- Փոփոխական հոսանք -->
+                <div class="glass-card type-card reveal">
+                    <div class="type-header">
+                        <span class="type-badge ac">AC • Alternating Current</span>
+                        <h3>Փոփոխական հոսանք</h3>
+                    </div>
+                    <p>
+                        Հոսանք, որի <strong>մեծությունը և ուղղությունը պարբերաբար փոխվում են</strong> ժամանակի ընթացքում։ Հայաստանում և Եվրոպայում հաճախականությունը <strong>50 Հց</strong> է (վայրկյանում 50 անգամ փոխում է ուղղությունը)։
+                    </p>
+                    <div class="wave-box">
+                        <canvas id="acWaveCanvas" width="400" height="120"></canvas>
+                    </div>
+                    <ul class="feature-list">
+                        <li>🏭 <strong>Աղբյուրներ՝</strong> էլեկտրակայանների գեներատորներ (ՀԷԿ, ՋԷԿ, ԱԷԿ, հողմակայաններ)։</li>
+                        <li>🔌 <strong>Կիրառում՝</strong> բնակարանային վարդակներ (220 Վ), սառնարաններ, լվացքի մեքենաներ, գործարանային հաստոցներ։</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Հոսանքի հիմնական բնութագրերը -->
+    <section id="characteristics" class="section dark-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 04</span>
+                <h2>Հոսանքի հիմնական բնութագրերը</h2>
+                <p>Երեք կարևորագույն մեծություններ, որոնցով չափվում և նկարագրվում է էլեկտրական հոսանքը</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Հոսանքի ուժ -->
+                <div class="glass-card char-card reveal">
+                    <div class="char-symbol blue">I</div>
+                    <h3>Հոսանքի ուժ</h3>
+                    <div class="unit-pill">Չափման միավոր՝ <strong>Ամպեր (Ա / A)</strong></div>
+                    <p>
+                        Ցույց է տալիս, թե որքան էլեկտրական լիցք ($q$) է անցնում հաղորդչի լայնական հատույթով 1 վայրկյանում ($t$):
+                    </p>
+                    <div class="mini-formula">I = q / t</div>
+                    <p class="small-note">Չափվում է <strong>Ամպերմետրով</strong>, որը շղթային միացվում է հաջորդաբար։</p>
+                </div>
+
+                <!-- Էլեկտրական լարում -->
+                <div class="glass-card char-card reveal">
+                    <div class="char-symbol purple">U</div>
+                    <h3>Էլեկտրական լարում</h3>
+                    <div class="unit-pill">Չափման միավոր՝ <strong>Վոլտ (Վ / V)</strong></div>
+                    <p>
+                        Բնութագրում է էլեկտրական դաշտի կատարած աշխատանքը ($A$)՝ միավոր լիցքը ($q$) տեղափոխելիս։ Կարելի է համեմատել «ճնշման» հետ, որը հրում է էլեկտրոններին։
+                    </p>
+                    <div class="mini-formula">U = A / q</div>
+                    <p class="small-note">Չափվում է <strong>Վոլտմետրով</strong>, որը միացվում է զուգահեռ։</p>
+                </div>
+
+                <!-- Էլեկտրական դիմադրություն -->
+                <div class="glass-card char-card reveal">
+                    <div class="char-symbol cyan">R</div>
+                    <h3>Էլեկտրական դիմադրություն</h3>
+                    <div class="unit-pill">Չափման միավոր՝ <strong>Օհմ (Օմ / Ω)</strong></div>
+                    <p>
+                        Հաղորդչի հատկությունն է՝ խոչընդոտելու իր միջով անցնող էլեկտրական հոսանքին։ Կախված է նյութի տեսակից, հաղորդչի երկարությունից և հաստությունից։
+                    </p>
+                    <div class="mini-formula">R = ρ · (l / S)</div>
+                    <p class="small-note">Որքան մեծ է դիմադրությունը, այնքան դժվար են շարժվում էլեկտրոնները։</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Օհմի օրենքը (Ինտերակտիվ սիմուլյատորով) -->
+    <section id="ohms-law" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 05 • Ինտերակտիվ Բանաձև</span>
+                <h2>Օհմի օրենքը շղթայի տեղամասի համար</h2>
+                <p>Հոսանքի ուժի, լարման և դիմադրության միջև եղած կապը</p>
+            </div>
+
+            <div class="glass-card ohm-container reveal">
+                <div class="ohm-theory">
+                    <div class="formula-display">
+                        <span class="f-var blue">I</span>
+                        <span class="f-eq">=</span>
+                        <div class="fraction">
+                            <span class="numerator purple">U</span>
+                            <span class="denominator cyan">R</span>
+                        </div>
+                    </div>
+                    <p class="law-statement">
+                        «Շղթայի տեղամասում <strong>հոսանքի ուժը (I)</strong> ուղիղ համեմատական է տեղամասի ծայրերին կիրառված <strong>լարմանը (U)</strong> և հակադարձ համեմատական՝ տեղամասի <strong>դիմադրությանը (R)</strong>»։
+                    </p>
+                    <div class="derived-formulas">
+                        <span>U = I · R</span>
+                        <span>R = U / I</span>
+                    </div>
+                </div>
+
+                <!-- Ինտերակտիվ հաշվիչ -->
+                <div class="ohm-simulator">
+                    <h3>Փորձարկիր Օհմի օրենքը</h3>
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Լարում (U):</span>
+                            <strong id="voltageVal" class="purple">12 Վ</strong>
+                        </div>
+                        <input type="range" id="voltageSlider" min="1" max="240" value="12">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Դիմադրություն (R):</span>
+                            <strong id="resistanceVal" class="cyan">6 Օմ</strong>
+                        </div>
+                        <input type="range" id="resistanceSlider" min="1" max="100" value="6">
+                    </div>
+
+                    <div class="ohm-result-box">
+                        <span>Հաշվարկված Հոսանքի Ուժը (I).</span>
+                        <div class="result-number" id="currentResult">2.00 Ա</div>
+                        <div class="current-bar-bg">
+                            <div class="current-bar-fill" id="currentBar" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Ինտերակտիվ Էլեկտրական Շղթա -->
+    <section id="circuit" class="section dark-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 06 • Ինտերակտիվ Լաբորատորիա</span>
+                <h2>Էլեկտրական շղթա</h2>
+                <p>Սեղմիր անջատիչը՝ շղթան փակելու, էլեկտրոններին շարժելու և լամպը վառելու համար</p>
+            </div>
+
+            <div class="glass-card circuit-lab reveal">
+                <div class="circuit-top-bar">
+                    <div class="circuit-info">
+                        <span class="circuit-badge" id="circuitStateText">Շղթան բաց է (Հոսանք չկա)</span>
+                    </div>
+                    <button id="switchBtn" class="switch-toggle-btn">
+                        <span class="switch-icon">⏻</span>
+                        <span id="switchBtnText">Միացնել Անջատիչը</span>
+                    </button>
+                </div>
+
+                <!-- Ինտերակտիվ SVG / Canvas Շղթա -->
+                <div class="circuit-stage" id="circuitStage">
+                    <svg viewBox="0 0 800 420" class="circuit-svg" id="circuitSvg">
+                        <defs>
+                            <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <radialGradient id="bulbGlowGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fff700" stop-opacity="0.95"/>
+                                <stop offset="45%" stop-color="#ffaa00" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Հիմնական հաղորդալարեր -->
+                        <!-- Վերին ձախ լար՝ մարտկոցից դեպի անջատիչ -->
+                        <path d="M 140 160 L 140 80 L 330 80" class="wire" id="wire1"/>
+                        <!-- Վերին աջ լար՝ անջատիչից դեպի լամպ -->
+                        <path d="M 450 80 L 660 80 L 660 155" class="wire" id="wire2"/>
+                        <!-- Ստորին լար՝ լամպից դեպի մարտկոց -->
+                        <path d="M 660 255 L 660 340 L 140 340 L 140 260" class="wire" id="wire3"/>
+
+                        <!-- ՄԱՐՏԿՈՑ (Ձախ կողմ) -->
+                        <g class="component battery-group">
+                            <rect x="95" y="160" width="90" height="100" rx="12" fill="#12182b" stroke="#00d4ff" stroke-width="2.5"/>
+                            <rect x="122" y="148" width="36" height="12" rx="3" fill="#00d4ff"/>
+                            <text x="140" y="192" text-anchor="middle" fill="#00d4ff" font-size="22" font-weight="bold">+</text>
+                            <text x="140" y="216" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">9 Վ</text>
+                            <text x="140" y="245" text-anchor="middle" fill="#a855f7" font-size="24" font-weight="bold">−</text>
+                            <text x="140" y="290" text-anchor="middle" fill="#94a3b8" font-size="14">Մարտկոց</text>
+                        </g>
+
+                        <!-- ԱՆՋԱՏԻՉ (Վերևում) -->
+                        <g class="component switch-group" id="svgSwitch" style="cursor: pointer;">
+                            <rect x="315" y="45" width="150" height="70" rx="10" fill="transparent"/>
+                            <circle cx="330" cy="80" r="7" fill="#00d4ff"/>
+                            <circle cx="450" cy="80" r="7" fill="#00d4ff"/>
+                            <!-- Անջատիչի շարժական լծակ -->
+                            <line x1="330" y1="80" x2="442" y2="38" stroke="#a855f7" stroke-width="5" stroke-linecap="round" id="switchLever"/>
+                            <text x="390" y="115" text-anchor="middle" fill="#94a3b8" font-size="14">Անջատիչ (Սեղմիր)</text>
+                        </g>
+
+                        <!-- ԼԱՄՊ (Աջ կողմ) -->
+                        <g class="component bulb-group">
+                            <!-- Լույսի աուրա -->
+                            <circle cx="660" cy="195" r="95" fill="url(#bulbGlowGrad)" opacity="0" id="bulbAura"/>
+                            <!-- Լամպի ապակե գնդիկ -->
+                            <circle cx="660" cy="195" r="38" fill="#1e293b" stroke="#64748b" stroke-width="3" id="bulbGlass"/>
+                            <!-- Շիկացման թելիկ -->
+                            <path d="M 648 215 L 648 192 L 654 184 L 660 194 L 666 184 L 672 192 L 672 215" fill="none" stroke="#64748b" stroke-width="2.5" id="bulbFilament"/>
+                            <!-- Լամպի կոթուն -->
+                            <rect x="644" y="230" width="32" height="25" rx="4" fill="#475569"/>
+                            <text x="660" y="285" text-anchor="middle" fill="#94a3b8" font-size="14">Էլեկտրական Լամպ</text>
+                        </g>
+
+                        <!-- Էլեկտրոնների շարժման շերտ (լրացվում է JS-ով) -->
+                        <g id="electronsLayer"></g>
+                    </svg>
+                </div>
+
+                <div class="circuit-legend">
+                    <div class="legend-item"><span class="e-dot"></span> Ազատ էլեկտրոններ (շարժվում են «−»-ից դեպի «+»)</div>
+                    <div class="legend-item"><span class="wire-sample"></span> Պղնձե հաղորդալարեր</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Էլեկտրական հոսանքի կիրառությունները -->
+    <section id="applications" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 07</span>
+                <h2>Էլեկտրական հոսանքի կիրառությունները</h2>
+                <p>Ինչպես է էլեկտրական հոսանքը աշխատեցնում ժամանակակից աշխարհը</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="glass-card app-card reveal">
+                    <div class="app-icon">🏠</div>
+                    <h3>Տանը</h3>
+                    <p>Լուսավորություն, սառնարաններ, լվացքի մեքենաներ, օդորակիչներ, հեռուստացույցներ և խոհանոցային սարքավորումներ։</p>
+                </div>
+
+                <div class="glass-card app-card reveal">
+                    <div class="app-icon">🏫</div>
+                    <h3>Դպրոցում</h3>
+                    <p>Ինտերակտիվ գրատախտակներ, համակարգչային դասարաններ, պրոյեկտորներ, լաբորատոր սարքեր և զանգերի համակարգ։</p>
+                </div>
+
+                <div class="glass-card app-card reveal">
+                    <div class="app-icon">🏭</div>
+                    <h3>Գործարաններում</h3>
+                    <p>Ավտոմատացված հոսքագծեր, հզոր էլեկտրաշարժիչներ, եռակցման սարքեր, արդյունաբերական ռոբոտներ և հաստոցներ։</p>
+                </div>
+
+                <div class="glass-card app-card reveal">
+                    <div class="app-icon">🚀</div>
+                    <h3>Տեխնոլոգիաներում</h3>
+                    <p>Սմարթֆոններ, սերվերային կենտրոններ, արհեստական բանականություն, էլեկտրամոբիլներ, բժշկական սարքեր և տիեզերանավեր։</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Էլեկտրական անվտանգության կանոններ -->
+    <section id="safety" class="section dark-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag danger-tag">Բաժին 08 • Կարևոր Է Իմանալ</span>
+                <h2>Էլեկտրական անվտանգության կանոններ</h2>
+                <p>Էլեկտրական հոսանքը անտեսանելի է և կարող է վտանգավոր լինել կյանքի համար</p>
+            </div>
+
+            <div class="safety-grid">
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">01</div>
+                    <h4>Մի՛ դիպչիր թաց ձեռքերով</h4>
+                    <p>Ջուրը էլեկտրական հոսանքի լավ հաղորդիչ է։ Երբեք մի՛ միացրու կամ անջատիր էլեկտրական սարքերը թաց ձեռքերով։</p>
+                </div>
+
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">02</div>
+                    <h4>Մի՛ օգտագործիր վնասված լարեր</h4>
+                    <p>Մերկացած կամ վնասված մեկուսացմամբ լարերին դիպչելը խիստ վտանգավոր է։ Անմիջապես տեղեկացրու մեծահասակներին։</p>
+                </div>
+
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">03</div>
+                    <h4>Մի՛ ծանրաբեռնիր վարդակները</h4>
+                    <p>Մեկ վարդակին միաժամանակ մի քանի հզոր սարք միացնելը կարող է առաջացնել գերտաքացում և հրդեհ։</p>
+                </div>
+
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">04</div>
+                    <h4>Զգուշացիր բարձր լարման գծերից</h4>
+                    <p>Մի՛ մոտեցիր կտրված էլեկտրալարերին (նույնիսկ 8-10 մետր հեռավորության վրա) և մի՛ բարձրացիր տրանսֆորմատորային կայանների վրա։</p>
+                </div>
+
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">05</div>
+                    <h4>Անջատիր սարքը մաքրելուց առաջ</h4>
+                    <p>Ցանկացած էլեկտրական սարք մաքրելուց կամ լամպը փոխելուց առաջ նախ անջատիր այն հոսանքի աղբյուրից։</p>
+                </div>
+
+                <div class="glass-card safety-card reveal">
+                    <div class="safety-num">06</div>
+                    <h4>Մի՛ մտցրու առարկաներ վարդակի մեջ</h4>
+                    <p>Երբեք վարդակի անցքերի մեջ մի՛ մտցրու մետաղական իրեր, մատիտներ կամ այլ առարկաներ։</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Ինտերակտիվ Թեստ -->
+    <section id="quiz" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Բաժին 09 • Ստուգիր Գիտելիքներդ</span>
+                <h2>Ինտերակտիվ Թեստ՝ «Էլեկտրական Հոսանք»</h2>
+                <p>Պատասխանիր 10 հարցերին և տես քո արդյունքը</p>
+            </div>
+
+            <div class="glass-card quiz-box reveal" id="quizBox">
+                <div class="quiz-progress-header">
+                    <span id="questionCounter">Հարց 1 / 10</span>
+                    <span id="liveScore">Միավորներ՝ 0</span>
+                </div>
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                </div>
+
+                <div id="quizContent">
+                    <h3 class="quiz-question" id="questionText">Հարցը բեռնվում է...</h3>
+                    <div class="options-grid" id="optionsContainer"></div>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                    <div class="quiz-footer">
+                        <button id="nextQuestionBtn" class="btn btn-primary" style="display: none;">Հաջորդ Հարցը →</button>
+                    </div>
+                </div>
+
+                <!-- Թեստի ավարտի էկրան -->
+                <div id="quizResultScreen" class="quiz-result" style="display: none;">
+                    <div class="trophy-icon" id="resultIcon">🏆</div>
+                    <h3 id="resultTitle">Շնորհավորում ենք</h3>
+                    <div class="final-score-circle">
+                        <span id="finalScoreText">0 / 10</span>
+                    </div>
+                    <p id="resultMessage"></p>
+                    <button id="restartQuizBtn" class="btn btn-primary">Անցնել Թեստը Նորից ↻</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ստորին հատված (Footer) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">⚡ ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ</div>
+                <p>Ժամանակակից ինտերակտիվ ուսուցողական հարթակ՝ նվիրված բացառապես էլեկտրական հոսանքի ուսումնասիրությանը։</p>
+                <a href="#hero" class="back-to-top">Վերադառնալ վերև ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
